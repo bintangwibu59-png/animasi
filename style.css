@@ -1,0 +1,321 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', 'Consolas', monospace;
+    background: #1a1a1a;
+    overflow: hidden;
+    color: #ccc;
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #2d2d2d;
+}
+
+/* TOP BAR */
+.top-bar {
+    background: #3c3c3c;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #555;
+    height: 48px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    font-size: 20px;
+    color: #aaa;
+}
+
+.logo-text {
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.logo-version {
+    font-size: 10px;
+    color: #888;
+}
+
+.menu {
+    display: flex;
+    gap: 4px;
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.menu-btn:hover {
+    background: #555;
+    color: white;
+}
+
+.scene-info {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    font-family: monospace;
+    color: #888;
+}
+
+/* MAIN LAYOUT */
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* SIDEBARS */
+.sidebar {
+    width: 260px;
+    background: #2a2a2a;
+    border-right: 1px solid #444;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.sidebar.right {
+    border-right: none;
+    border-left: 1px solid #444;
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin: 16px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #444;
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+/* TOOL BUTTONS */
+.tool-group, .create-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.tool-btn, .create-btn {
+    background: #3a3a3a;
+    border: 1px solid #555;
+    color: #ccc;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.tool-btn.active {
+    background: #5a5a5a;
+    border-color: #888;
+    color: white;
+}
+
+.tool-btn:hover, .create-btn:hover {
+    background: #4a4a4a;
+}
+
+.create-btn {
+    width: calc(50% - 3px);
+    justify-content: center;
+}
+
+/* TRANSFORM SLIDERS */
+.transform-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin: 6px 0;
+    color: #aaa;
+}
+
+.transform-group input {
+    width: 140px;
+    background: #3a3a3a;
+    border: 1px solid #555;
+    border-radius: 3px;
+    padding: 2px;
+    color: white;
+}
+
+/* MATERIAL & LIGHT */
+.material-group label, .light-group label, .animation-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin: 8px 0;
+    color: #aaa;
+}
+
+.material-group input, .light-group input, .animation-group input {
+    width: 120px;
+}
+
+.action-btn {
+    background: #3a3a3a;
+    border: 1px solid #555;
+    color: #ccc;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin: 4px 0;
+    width: 100%;
+    text-align: center;
+}
+
+.action-btn:hover {
+    background: #4a4a4a;
+}
+
+/* OBJECT LIST */
+.object-list {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #222;
+    border-radius: 4px;
+    margin-top: 4px;
+}
+
+.object-item {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #3a3a3a;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.object-item:hover {
+    background: #3a3a3a;
+}
+
+.object-item.selected {
+    background: #5a5a5a;
+    color: white;
+}
+
+/* VIEWPORT */
+.viewport {
+    flex: 1;
+    position: relative;
+    background: #1e1e1e;
+}
+
+#canvas3d {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.viewport-controls {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.7);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    color: #aaa;
+    pointer-events: none;
+}
+
+/* TIMELINE */
+.timeline {
+    background: #2a2a2a;
+    border-top: 1px solid #444;
+    height: 100px;
+    padding: 8px;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.timeline-track {
+    background: #222;
+    border-radius: 4px;
+    height: 60px;
+    overflow-x: auto;
+}
+
+#timeline-canvas {
+    display: block;
+    background: #222;
+    cursor: pointer;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    background: #444;
+    height: 3px;
+    border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #aaa;
+    border-radius: 50%;
+    cursor: pointer;
+}

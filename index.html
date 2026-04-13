@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NebolusBlender - 3D Animation Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">NEBOLUSBLENDER</span>
+                <span class="logo-version">v1.0</span>
+            </div>
+            <div class="menu">
+                <button class="menu-btn" data-tooltip="File">FILE</button>
+                <button class="menu-btn" data-tooltip="Edit">EDIT</button>
+                <button class="menu-btn" data-tooltip="Object">OBJECT</button>
+                <button class="menu-btn" data-tooltip="Animation">ANIMATE</button>
+                <button class="menu-btn" data-tooltip="Render">RENDER</button>
+                <button class="menu-btn" data-tooltip="Help">HELP</button>
+            </div>
+            <div class="scene-info">
+                <span id="fps-counter">60 FPS</span>
+                <span id="object-count">Objects: 0</span>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            <!-- LEFT SIDEBAR - TOOLS -->
+            <div class="sidebar left">
+                <div class="section-title">TOOLS</div>
+                <div class="tool-group">
+                    <button class="tool-btn active" data-tool="select">
+                        <span>🖱️</span> Select
+                    </button>
+                    <button class="tool-btn" data-tool="move">
+                        <span>✋</span> Move
+                    </button>
+                    <button class="tool-btn" data-tool="rotate">
+                        <span>🔄</span> Rotate
+                    </button>
+                    <button class="tool-btn" data-tool="scale">
+                        <span>📏</span> Scale
+                    </button>
+                </div>
+
+                <div class="section-title">CREATE</div>
+                <div class="create-group">
+                    <button class="create-btn" data-shape="cube">■ Cube</button>
+                    <button class="create-btn" data-shape="sphere">● Sphere</button>
+                    <button class="create-btn" data-shape="cylinder">▮ Cylinder</button>
+                    <button class="create-btn" data-shape="cone">▲ Cone</button>
+                    <button class="create-btn" data-shape="torus">◯ Torus</button>
+                    <button class="create-btn" data-shape="plane">▯ Plane</button>
+                </div>
+
+                <div class="section-title">TRANSFORM</div>
+                <div class="transform-group">
+                    <label>Position X: <input type="range" id="pos-x" min="-5" max="5" step="0.01" value="0"></label>
+                    <label>Position Y: <input type="range" id="pos-y" min="-5" max="5" step="0.01" value="0"></label>
+                    <label>Position Z: <input type="range" id="pos-z" min="-5" max="5" step="0.01" value="0"></label>
+                    <label>Rotation X: <input type="range" id="rot-x" min="-180" max="180" step="1" value="0"></label>
+                    <label>Rotation Y: <input type="range" id="rot-y" min="-180" max="180" step="1" value="0"></label>
+                    <label>Rotation Z: <input type="range" id="rot-z" min="-180" max="180" step="1" value="0"></label>
+                    <label>Scale: <input type="range" id="scale" min="0.1" max="3" step="0.01" value="1"></label>
+                </div>
+            </div>
+
+            <!-- CENTER - CANVAS 3D -->
+            <div class="viewport">
+                <canvas id="canvas3d"></canvas>
+                <div class="viewport-controls">
+                    <span>🖱️ Left: Rotate | Right: Pan | Scroll: Zoom</span>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR - PROPERTIES -->
+            <div class="sidebar right">
+                <div class="section-title">MATERIAL</div>
+                <div class="material-group">
+                    <label>Color: <input type="color" id="mat-color" value="#888888"></label>
+                    <label>Metallic: <input type="range" id="mat-metal" min="0" max="1" step="0.01" value="0.5"></label>
+                    <label>Roughness: <input type="range" id="mat-rough" min="0" max="1" step="0.01" value="0.4"></label>
+                    <label>Emission: <input type="range" id="mat-emit" min="0" max="1" step="0.01" value="0"></label>
+                </div>
+
+                <div class="section-title">LIGHTING</div>
+                <div class="light-group">
+                    <button id="add-light" class="action-btn">+ Add Light</button>
+                    <select id="light-type">
+                        <option value="ambient">Ambient</option>
+                        <option value="directional">Directional</option>
+                        <option value="point">Point</option>
+                        <option value="spot">Spot</option>
+                    </select>
+                    <label>Intensity: <input type="range" id="light-int" min="0" max="2" step="0.01" value="1"></label>
+                </div>
+
+                <div class="section-title">ANIMATION</div>
+                <div class="animation-group">
+                    <button id="play-anim" class="action-btn">▶ Play</button>
+                    <button id="stop-anim" class="action-btn">⏹ Stop</button>
+                    <button id="record-key" class="action-btn">● Record Keyframe</button>
+                    <label>Duration: <input type="range" id="anim-duration" min="1" max="10" step="0.1" value="3"></label>
+                    <label>Loop: <input type="checkbox" id="anim-loop" checked></label>
+                </div>
+
+                <div class="section-title">SCENE</div>
+                <div class="scene-group">
+                    <button id="show-grid" class="action-btn">⛶ Toggle Grid</button>
+                    <button id="show-axes" class="action-btn">📐 Toggle Axes</button>
+                    <button id="export-scene" class="action-btn">💾 Export .gltf</button>
+                    <button id="clear-scene" class="action-btn">🗑 Clear All</button>
+                </div>
+
+                <div class="section-title">OBJECT LIST</div>
+                <div id="object-list" class="object-list">
+                    <div class="object-item selected">Cube</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="timeline">
+            <div class="timeline-header">
+                <span>Timeline</span>
+                <span id="current-time">0.00s / 3.00s</span>
+            </div>
+            <div class="timeline-track">
+                <canvas id="timeline-canvas" width="800" height="60"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="script.js" type="module"></script>
+</body>
+</html>
